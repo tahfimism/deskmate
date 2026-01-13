@@ -48,26 +48,263 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="device-mockup">
+        <div class="device-mockup" id="device-mockup" tabindex="0">
           <div class="oled-screen">
-            <div class="oled-content">
-              <span class="oled-title">== MENU ==</span>
-              <div class="oled-menu">
-                <div class="oled-item active">Temperature</div>
-                <div class="oled-item">Pomodoro</div>
-                <div class="oled-item">Sonar</div>
-                <div class="oled-item">Breathing</div>
+            <div class="oled-content" id="oled-content">
+              <!-- Menu Screen -->
+              <div class="oled-screen-view" id="screen-menu">
+                <span class="oled-title">== MENU ==</span>
+                <div class="oled-menu" id="oled-menu">
+                  <div class="oled-item active" data-index="0">Temperature</div>
+                  <div class="oled-item" data-index="1">Pomodoro</div>
+                  <div class="oled-item" data-index="2">Sonar</div>
+                  <div class="oled-item" data-index="3">Breathing</div>
+                  <div class="oled-item" data-index="4">Settings</div>
+                </div>
+              </div>
+
+              <!-- Temperature Screen -->
+              <div class="oled-screen-view hidden" id="screen-temp">
+                <span class="oled-title">TEMPERATURE</span>
+                <div class="oled-temp-display">
+                  <span class="oled-temp-value">24°C</span>
+                  <span class="oled-temp-humidity">Humidity: 65%</span>
+                </div>
+              </div>
+
+              <!-- Pomodoro Screen -->
+              <div class="oled-screen-view hidden" id="screen-pomodoro">
+                <span class="oled-title">WORK</span>
+                <div class="oled-pomo-display">
+                  <span class="oled-pomo-time" id="pomo-timer">25:00</span>
+                  <span class="oled-pomo-status">Sessions: 0 · PAUSE</span>
+                </div>
+              </div>
+
+              <!-- Sonar Screen -->
+              <div class="oled-screen-view hidden" id="screen-sonar">
+                <span class="oled-title">SONAR</span>
+                <div class="oled-sonar-display">
+                  <span class="oled-sonar-value" id="sonar-value">42 cm</span>
+                  <div class="oled-sonar-bar">
+                    <div class="oled-sonar-fill" id="sonar-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Breathing Screen -->
+              <div class="oled-screen-view hidden" id="screen-breathing">
+                <span class="oled-title">CALM 4-2-4</span>
+                <div class="oled-breath-display">
+                  <span class="oled-breath-phase" id="breath-phase"
+                    >INHALE</span
+                  >
+                  <span class="oled-breath-count" id="breath-count">4</span>
+                </div>
+              </div>
+
+              <!-- Settings Screen -->
+              <div class="oled-screen-view hidden" id="screen-settings">
+                <span class="oled-title">SETTINGS</span>
+                <div class="oled-settings-display">
+                  <span class="oled-settings-label">Idle Timeout:</span>
+                  <span class="oled-settings-value">5s</span>
+                </div>
               </div>
             </div>
           </div>
           <div class="device-buttons">
-            <span class="btn-label">UP</span>
-            <span class="btn-label">DOWN</span>
-            <span class="btn-label">SELECT</span>
+            <button class="btn-device" id="btn-up" aria-label="Up">
+              <span class="btn-label">UP</span>
+            </button>
+            <button class="btn-device" id="btn-down" aria-label="Down">
+              <span class="btn-label">DOWN</span>
+            </button>
+            <button class="btn-device" id="btn-select" aria-label="Select">
+              <span class="btn-label">SELECT</span>
+            </button>
+          </div>
+          <div class="device-hint">
+            <span>↑↓ Navigate</span>
+            <span>Enter Select</span>
+            <span>Esc Back</span>
           </div>
         </div>
       </div>
     </section>
+
+    <script>
+      // Interactive Device Mockup
+      (function () {
+        const menuItems = document.querySelectorAll("#oled-menu .oled-item");
+        const screens = {
+          menu: document.getElementById("screen-menu"),
+          temp: document.getElementById("screen-temp"),
+          pomodoro: document.getElementById("screen-pomodoro"),
+          sonar: document.getElementById("screen-sonar"),
+          breathing: document.getElementById("screen-breathing"),
+          settings: document.getElementById("screen-settings"),
+        };
+
+        let currentIndex = 0;
+        let currentScreen = "menu";
+        const menuCount = menuItems.length;
+
+        // Screen mappings
+        const screenMap = [
+          "temp",
+          "pomodoro",
+          "sonar",
+          "breathing",
+          "settings",
+        ];
+
+        // Update menu selection
+        function updateMenu() {
+          menuItems.forEach((item, i) => {
+            item.classList.toggle("active", i === currentIndex);
+          });
+        }
+
+        // Switch screens
+        function showScreen(screenName) {
+          Object.values(screens).forEach((s) => s.classList.add("hidden"));
+          screens[screenName].classList.remove("hidden");
+          currentScreen = screenName;
+
+          // Start animations for specific screens
+          if (screenName === "sonar") startSonarAnimation();
+          if (screenName === "breathing") startBreathingAnimation();
+        }
+
+        // Move selection up
+        function moveUp() {
+          if (currentScreen !== "menu") return;
+          currentIndex = (currentIndex - 1 + menuCount) % menuCount;
+          updateMenu();
+          playBeep();
+        }
+
+        // Move selection down
+        function moveDown() {
+          if (currentScreen !== "menu") return;
+          currentIndex = (currentIndex + 1) % menuCount;
+          updateMenu();
+          playBeep();
+        }
+
+        // Select current item
+        function select() {
+          if (currentScreen === "menu") {
+            const targetScreen = screenMap[currentIndex];
+            showScreen(targetScreen);
+            playBeep();
+          }
+        }
+
+        // Go back to menu
+        function goBack() {
+          if (currentScreen !== "menu") {
+            showScreen("menu");
+            stopAnimations();
+            playBeep();
+          }
+        }
+
+        // Simple beep using Web Audio API
+        function playBeep() {
+          try {
+            const ctx = new (window.AudioContext ||
+              window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.value = 800;
+            gain.gain.value = 0.1;
+            osc.start();
+            osc.stop(ctx.currentTime + 0.05);
+          } catch (e) {}
+        }
+
+        // Sonar animation
+        let sonarInterval;
+        function startSonarAnimation() {
+          const valueEl = document.getElementById("sonar-value");
+          const fillEl = document.getElementById("sonar-fill");
+          sonarInterval = setInterval(() => {
+            const dist = Math.floor(Math.random() * 150) + 10;
+            valueEl.textContent = dist + " cm";
+            fillEl.style.width = Math.max(10, 100 - dist / 2) + "%";
+          }, 300);
+        }
+
+        // Breathing animation
+        let breathInterval;
+        const breathPhases = ["INHALE", "HOLD", "EXHALE"];
+        let breathPhaseIndex = 0;
+        let breathCount = 4;
+        function startBreathingAnimation() {
+          const phaseEl = document.getElementById("breath-phase");
+          const countEl = document.getElementById("breath-count");
+          breathPhaseIndex = 0;
+          breathCount = 4;
+
+          breathInterval = setInterval(() => {
+            breathCount--;
+            if (breathCount <= 0) {
+              breathPhaseIndex = (breathPhaseIndex + 1) % 3;
+              breathCount = breathPhaseIndex === 1 ? 2 : 4; // HOLD is 2s
+            }
+            phaseEl.textContent = breathPhases[breathPhaseIndex];
+            countEl.textContent = breathCount;
+          }, 1000);
+        }
+
+        function stopAnimations() {
+          clearInterval(sonarInterval);
+          clearInterval(breathInterval);
+        }
+
+        // Button click handlers
+        document.getElementById("btn-up").addEventListener("click", moveUp);
+        document.getElementById("btn-down").addEventListener("click", moveDown);
+        document.getElementById("btn-select").addEventListener("click", select);
+
+        // Keyboard handlers
+        const mockup = document.getElementById("device-mockup");
+
+        document.addEventListener("keydown", (e) => {
+          // Only work when mockup is visible in viewport
+          const rect = mockup.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (!inView) return;
+
+          switch (e.key) {
+            case "ArrowUp":
+              e.preventDefault();
+              moveUp();
+              break;
+            case "ArrowDown":
+              e.preventDefault();
+              moveDown();
+              break;
+            case "Enter":
+              e.preventDefault();
+              select();
+              break;
+            case "Escape":
+            case "Backspace":
+              e.preventDefault();
+              goBack();
+              break;
+          }
+        });
+
+        // Focus mockup for keyboard accessibility
+        mockup.addEventListener("click", () => mockup.focus());
+      })();
+    </script>
 
     <!-- Features Section -->
     <section id="features" class="features">
