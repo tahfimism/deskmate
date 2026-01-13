@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeskMate — Arduino Desk Assistant</title>
+    <meta
+      name="description"
+      content="A standalone, Arduino-based multifunctional desk assistant for productivity, wellness, and environmental awareness."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">DeskMate</a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#architecture">How It Works</a>
+          <a href="#hardware">Hardware</a>
+          <a href="https://github.com" class="nav-cta">GitHub →</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Arduino-Powered</p>
+        <h1 class="hero-title">
+          Your Desk,<br />
+          <span class="hero-highlight">Smarter.</span>
+        </h1>
+        <p class="hero-description">
+          A standalone productivity companion. No apps. No WiFi. Just focus,
+          wellness, and environmental awareness—on your desk.
+        </p>
+        <div class="hero-cta">
+          <a href="#features" class="btn btn-primary">Explore Features</a>
+          <a href="#hardware" class="btn btn-secondary">Build Your Own</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="device-mockup">
+          <div class="oled-screen">
+            <div class="oled-content">
+              <span class="oled-title">== MENU ==</span>
+              <div class="oled-menu">
+                <div class="oled-item active">Temperature</div>
+                <div class="oled-item">Pomodoro</div>
+                <div class="oled-item">Sonar</div>
+                <div class="oled-item">Breathing</div>
+              </div>
+            </div>
+          </div>
+          <div class="device-buttons">
+            <span class="btn-label">UP</span>
+            <span class="btn-label">DOWN</span>
+            <span class="btn-label">SELECT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="section-header">
+        <h2 class="section-title">Everything<br />you need.</h2>
+        <p class="section-subtitle">
+          Five integrated tools in one compact device.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card feature-large">
+          <div class="feature-icon">🍅</div>
+          <h3 class="feature-title">Pomodoro Timer</h3>
+          <p class="feature-description">
+            Classic 25/5/15 work-break cycles. Session tracking. Pause and
+            resume anytime. Audio alerts keep you on track.
+          </p>
+          <div class="feature-stats">
+            <div class="stat">
+              <span class="stat-value">25</span>
+              <span class="stat-label">min focus</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">4</span>
+              <span class="stat-label">sessions/long break</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌡️</div>
+          <h3 class="feature-title">Environment</h3>
+          <p class="feature-description">
+            Real-time temperature and humidity. Know your workspace comfort at a
+            glance.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📏</div>
+          <h3 class="feature-title">Distance Sensor</h3>
+          <p class="feature-description">
+            Ultrasonic proximity up to 4m. Visual bar graph for intuitive
+            readings.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧘</div>
+          <h3 class="feature-title">Breathing</h3>
+          <p class="feature-description">
+            Three guided patterns—Calm, Focus, Sleep. Audio cues for each phase.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">😺</div>
+          <h3 class="feature-title">Idle Mode</h3>
+          <p class="feature-description">
+            Animated cat screensaver. Prevents OLED burn-in. Adds personality.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+      <div class="architecture-content">
+        <div class="section-header">
+          <h2 class="section-title">Clean<br />architecture.</h2>
+          <p class="section-subtitle">
+            State machine design. One active app. Zero complexity.
+          </p>
+        </div>
+
+        <div class="architecture-diagram">
+          <div class="state-machine">
+            <div class="state state-idle">
+              <span class="state-name">IDLE</span>
+              <span class="state-desc">Screensaver</span>
+            </div>
+            <div class="state-arrow">↓</div>
+            <div class="state state-menu">
+              <span class="state-name">MENU</span>
+              <span class="state-desc">Navigation Hub</span>
+            </div>
+            <div class="state-branches">
+              <div class="branch">
+                <div class="state state-app">TEMP</div>
+              </div>
+              <div class="branch">
+                <div class="state state-app">POMO</div>
+              </div>
+              <div class="branch">
+                <div class="state state-app">SONAR</div>
+              </div>
+              <div class="branch">
+                <div class="state state-app">BREATH</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-filename">loop pattern</span>
+          </div>
+          <pre><code>void loop() {
+    readInputs();        <span class="comment">// Process buttons</span>
+    handleIdle();        <span class="comment">// Check timeout</span>
+    updateCurrentApp();  <span class="comment">// Run logic</span>
+    drawCurrentApp();    <span class="comment">// Render buffer</span>
+    display.display();   <span class="comment">// Single update</span>
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Section -->
+    <section id="hardware" class="hardware">
+      <div class="section-header">
+        <h2 class="section-title">Simple<br />hardware.</h2>
+        <p class="section-subtitle">Six components. One afternoon build.</p>
+      </div>
+
+      <div class="hardware-grid">
+        <div class="hardware-list">
+          <div class="hardware-item">
+            <span class="hardware-icon">◉</span>
+            <div class="hardware-info">
+              <span class="hardware-name">Arduino Uno/Nano</span>
+              <span class="hardware-role">Microcontroller</span>
+            </div>
+          </div>
+          <div class="hardware-item">
+            <span class="hardware-icon">▢</span>
+            <div class="hardware-info">
+              <span class="hardware-name">SSD1306 OLED</span>
+              <span class="hardware-role">128×64 Display</span>
+            </div>
+          </div>
+          <div class="hardware-item">
+            <span class="hardware-icon">◈</span>
+            <div class="hardware-info">
+              <span class="hardware-name">DHT11 Sensor</span>
+              <span class="hardware-role">Temp + Humidity</span>
+            </div>
+          </div>
+          <div class="hardware-item">
+            <span class="hardware-icon">⟳</span>
+            <div class="hardware-info">
+              <span class="hardware-name">HC-SR04</span>
+              <span class="hardware-role">Ultrasonic Range</span>
+            </div>
+          </div>
+          <div class="hardware-item">
+            <span class="hardware-icon">●</span>
+            <div class="hardware-info">
+              <span class="hardware-name">3× Buttons</span>
+              <span class="hardware-role">Navigation</span>
+            </div>
+          </div>
+          <div class="hardware-item">
+            <span class="hardware-icon">♪</span>
+            <div class="hardware-info">
+              <span class="hardware-name">Passive Buzzer</span>
+              <span class="hardware-role">Audio Feedback</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wiring-diagram">
+          <div class="wiring-header">Pin Configuration</div>
+          <div class="wiring-content">
+            <div class="pin-row">
+              <span class="pin">D2</span>
+              <span class="wire"></span>
+              <span class="connection">BTN_UP</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D3</span>
+              <span class="wire"></span>
+              <span class="connection">BTN_DOWN</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D4</span>
+              <span class="wire"></span>
+              <span class="connection">BTN_SELECT</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D5</span>
+              <span class="wire"></span>
+              <span class="connection">BUZZER</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D6</span>
+              <span class="wire"></span>
+              <span class="connection">DHT11</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D7</span>
+              <span class="wire"></span>
+              <span class="connection">SONAR_TRIG</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">D8</span>
+              <span class="wire"></span>
+              <span class="connection">SONAR_ECHO</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">A4</span>
+              <span class="wire wire-i2c"></span>
+              <span class="connection">SDA</span>
+            </div>
+            <div class="pin-row">
+              <span class="pin">A5</span>
+              <span class="wire wire-i2c"></span>
+              <span class="connection">SCL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="why">
+      <div class="why-content">
+        <h2 class="why-title">Why standalone?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <span class="why-icon">🔒</span>
+            <h3>Privacy</h3>
+            <p>No data leaves your desk. Ever.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">⚡</span>
+            <h3>Instant-On</h3>
+            <p>No boot time. No app loading. Just works.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">🎯</span>
+            <h3>Focus</h3>
+            <p>No notifications. No distractions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to build?</h2>
+        <p class="cta-description">
+          Full source code, wiring diagrams, and documentation. Open source.
+        </p>
+        <a href="https://github.com" class="btn btn-primary btn-large">
+          View on GitHub →
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">DeskMate</span>
+          <p class="footer-tagline">Arduino desk assistant</p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#hardware">Hardware</a>
+        </div>
+        <p class="footer-copy">Open Source • 2025</p>
+      </div>
+    </footer>
+  </body>
+</html>
